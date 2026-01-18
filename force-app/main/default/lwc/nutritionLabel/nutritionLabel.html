@@ -1,0 +1,78 @@
+<template>
+    <lightning-card title="FDA Nutrition Label Master System" icon-name="standard:product_item">
+        <div class="slds-grid slds-wrap main-container">
+            
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-around_medium input-panel">
+                
+                <template if:true={validationMessage}>
+                    <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error slds-m-bottom_medium" 
+                        role="alert" 
+                        style="border-radius: 0.25rem;">
+                        <lightning-icon icon-name="utility:error" variant="inverse" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                        <h2 class="slds-text-body_small">{validationMessage}</h2>
+                    </div>
+                </template>
+
+                <lightning-accordion allow-multiple-sections-open active-section-name="config">
+                    
+                    <lightning-accordion-section name="config" label="1. 기본 설정 및 기준">
+                        <lightning-combobox 
+                            label="계산 기준 (Input Base)" 
+                            data-id="Input_Base__c" 
+                            value={labelRecord.Input_Base__c} 
+                            options={baseOptions} 
+                            onchange={handleInput}>
+                        </lightning-combobox>
+                        <lightning-input label="제품명" data-id="Name" value={labelRecord.Name} onchange={handleInput} required></lightning-input>
+                        <lightning-input type="number" label="1회 제공량 중량(g)" data-id="Serving_Size_Weight_g__c" value={labelRecord.Serving_Size_Weight_g__c} onchange={handleInput} required></lightning-input>
+                        <lightning-input type="number" label="단위당 중량(g)" data-id="Unit_Weight_g__c" value={labelRecord.Unit_Weight_g__c} onchange={handleInput} required></lightning-input>
+                    </lightning-accordion-section>
+
+                    <lightning-accordion-section name="analysis" label="2. 에너지 및 탄수화물">
+                        <lightning-input type="number" label="칼로리(Kcal)" data-id="Calories_Input__c" onchange={handleInput}></lightning-input>
+                        <lightning-input type="number" label="총 탄수화물(g)" data-id="Total_Carb_Input_g__c" onchange={handleInput}></lightning-input>
+                        <lightning-input type="number" label="식이섬유(g)" data-id="Dietary_Fiber_Input_g__c" onchange={handleInput}></lightning-input>
+                        <lightning-input type="number" label="총 당류(g)" data-id="Total_Sugars_Input_g__c" onchange={handleInput}></lightning-input>
+                        <lightning-input type="number" label="첨가당(g)" data-id="Added_Sugars_Input_g__c" onchange={handleInput}></lightning-input>
+                        <lightning-input type="number" label="당알콜(g)" data-id="Sugar_Alcohol_Input_g__c" onchange={handleInput}></lightning-input>
+                    </lightning-accordion-section>
+
+                    <lightning-accordion-section name="protein_sod" label="3. 단백질 및 나트륨">
+                        <lightning-input type="number" label="단백질(g)" data-id="Protein_Input_g__c" onchange={handleInput}></lightning-input>
+                        <lightning-input type="checkbox" label="단백질 DV% 표시 여부" data-id="Display_Protein_DV__c" checked={labelRecord.Display_Protein_DV__c} onchange={handleInput} class="slds-m-top_x-small"></lightning-input>
+                        <lightning-input type="number" label="나트륨(mg)" data-id="Sodium_Input_mg__c" onchange={handleInput}></lightning-input>
+                    </lightning-accordion-section>
+
+                    <lightning-accordion-section name="fats" label="4. 지방 및 콜레스테롤">
+                        <lightning-input type="number" label="총 지방(g)" data-id="Total_Fat_Input_g__c" onchange={handleInput}></lightning-input>
+                        <lightning-input type="number" label="포화 지방(g)" data-id="Saturated_Fat_Input_g__c" onchange={handleInput}></lightning-input>
+                        <lightning-input type="number" label="트랜스 지방(g)" data-id="Trans_Fat_Input_g__c" onchange={handleInput}></lightning-input>
+                        <lightning-input type="number" label="콜레스테롤(mg)" data-id="Cholesterol_Input_mg__c" onchange={handleInput}></lightning-input>
+                    </lightning-accordion-section>
+
+                    <lightning-accordion-section name="vitamins" label="5. 비타민 및 미네랄">
+                        <lightning-input type="number" label="비타민 D(mcg)" data-id="Vit_D_Input_mcg__c" onchange={handleInput}></lightning-input>
+                        <lightning-input type="number" label="칼슘(mg)" data-id="Calcium_Input_mg__c" onchange={handleInput}></lightning-input>
+                        <lightning-input type="number" label="철분(mg)" data-id="Iron_Input_mg__c" onchange={handleInput}></lightning-input>
+                        <lightning-input type="number" label="칼륨(mg)" data-id="Potassium_Input_mg__c" onchange={handleInput}></lightning-input>
+                    </lightning-accordion-section>
+                </lightning-accordion>
+
+                <div class="slds-m-top_large slds-grid slds-gutters action-bar">
+                    <div class="slds-col">
+                        <lightning-button variant="brand-outline" label="라벨 미리보기" icon-name="utility:preview" onclick={handlePreview} stretch></lightning-button>
+                    </div>
+                    <div class="slds-col">
+                        <lightning-button variant="brand" label="PNG 다운로드" icon-name="utility:download" onclick={downloadPNG} stretch></lightning-button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3 preview-panel">
+                <div class="label-box slds-box slds-theme_shade slds-align_absolute-center">
+                    <div class="svg-container" lwc:dom="manual"></div>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>

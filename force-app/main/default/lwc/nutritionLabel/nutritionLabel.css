@@ -1,0 +1,44 @@
+/* 메인 배경색 */
+.main-container {
+    background: #f4f6f9;
+    min-height: 90vh;
+}
+
+/* 입력 패널 */
+.input-panel {
+    background: white;
+    border-right: 1px solid #d8dde6;
+    height: 85vh; 
+    overflow-y: auto;
+}
+
+/* 프리뷰 패널 */
+.preview-panel {
+    background-color: #e5e7eb;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    padding: 40px;
+}
+
+/* 라벨 박스 */
+.label-box {
+    background: white;
+    border: none;
+    display: inline-block;
+    padding: 10px;
+}
+
+/* SVG 크기: 피그마 기준인 392px로 고정 */
+.svg-container {
+    width: 241px;
+    height: 392px;
+    background: white;
+}
+
+/* 버튼 바 */
+.action-bar {
+    background: white;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
